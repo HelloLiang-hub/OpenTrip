@@ -13,6 +13,11 @@
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
 <p align="center">
+  <strong><a href="https://120.26.5.224:7861/intro">Try OpenTrip · Friends & Family</a></strong><br>
+  For an invitation or other inquiries, contact <a href="mailto:15327550950@163.com">15327550950@163.com</a>
+</p>
+
+<p align="center">
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#configuration">Configuration</a> &nbsp;·&nbsp; <a href="#data-and-privacy">Data and privacy</a> &nbsp;·&nbsp; <a href="#license">License</a>
 </p>
 

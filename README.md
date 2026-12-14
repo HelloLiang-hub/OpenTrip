@@ -13,6 +13,11 @@
 <p align="center"><strong>简体中文</strong> · <a href="README_en.md">English</a></p>
 
 <p align="center">
+  <strong><a href="https://120.26.5.224:7861/intro">亲友版在线体验</a></strong><br>
+  如需注册体验或有其他意向，请联系 <a href="mailto:15327550950@163.com">15327550950@163.com</a>
+</p>
+
+<p align="center">
   <a href="#快速开始">快速开始</a> &nbsp;·&nbsp; <a href="#配置说明">配置说明</a> &nbsp;·&nbsp; <a href="#数据与密钥">数据与密钥</a> &nbsp;·&nbsp; <a href="#许可与致谢">许可与致谢</a>
 </p>
 
