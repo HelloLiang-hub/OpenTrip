@@ -75,19 +75,15 @@ flowchart TD
 
 ## Roadmap
 
-### OpenTrip 2.0 · In development
+**1.0 · Current release** — Turn your preferences into a day-by-day itinerary with route checks, budget estimates, and image exports.
 
-**This repository contains the current version of OpenTrip. It does not yet include 2.0.** We are undertaking a full project rewrite and redesigning the agent architecture around **LangChain + LangGraph**. The goal is to let the planner break down travel requests, select tools, and revise the itinerary as new information comes in.
+**2.0 · Agent edition in development** — We’re rebuilding the planner with **LangGraph**. The following features are in local testing and aren’t available in the public release yet.
 
-The rewrite focuses on three areas.
+- **Adapt the route.** Compare transit and taxis on individual legs and try local adjustments when schedules conflict.
+- **Change one stop at a time.** Swap or move a stop and preview the new route while keeping booked hotels, must-see places, and reservations intact.
+- **Plan stays, meals, and sightseeing together.** Find a convenient neighborhood, fit local restaurants into the day, and see what to prioritize when time is short.
 
-- **Hotel selection.** Compare travel times from different neighborhoods against daily routes and intercity transfers.
-- **Travel research.** Find destination information relevant to the itinerary, including visit order, reservations, and timing.
-- **Dining recommendations.** Match restaurants to meal times and nearby stops to minimize detours.
-
-### Next · In-depth planning with Deep Agents
-
-We plan to use **Deep Agents** to break complex trips into research tasks, compare alternatives, and revisit constraints. For a family trip across several cities, the planner could compare travel times from different hotel districts, then check whether reservations, meals, and intercity transfers fit the daily schedule.
+**Next** — Explore **Deep Agents** for complex trips and test running hotel searches and route calculations in parallel to reduce waiting time.
 
 ## Quick start
 
