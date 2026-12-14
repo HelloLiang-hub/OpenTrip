@@ -75,11 +75,15 @@ flowchart TD
 
 ## Roadmap
 
-### OpenTrip 2.0 · Core rewrite complete
+### OpenTrip 2.0 · In development
 
-OpenTrip 2.0 rebuilds the agent architecture with **LangChain + LangGraph**. The planner organizes its work more autonomously. Improvements to hotel selection, travel research, and dining recommendations help it consider where to stay, what to visit, and where to eat together.
+**This repository contains the current version of OpenTrip. It does not yet include 2.0.** We are undertaking a full project rewrite and redesigning the agent architecture around **LangChain + LangGraph**. The goal is to let the planner break down travel requests, select tools, and revise the itinerary as new information comes in.
 
-The diagram above describes the public `main` branch. The 2.0 rewrite is not yet included in that branch.
+The rewrite focuses on three areas.
+
+- **Hotel selection.** Compare travel times from different neighborhoods against daily routes and intercity transfers.
+- **Travel research.** Find destination information relevant to the itinerary, including visit order, reservations, and timing.
+- **Dining recommendations.** Match restaurants to meal times and nearby stops to minimize detours.
 
 ### Next · In-depth planning with Deep Agents
 
