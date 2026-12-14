@@ -1,12 +1,20 @@
-# OpenTrip
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="frontend/public/art/opentrip-wordmark-light.svg">
+    <img src="frontend/public/art/opentrip-wordmark.svg" alt="OpenTrip" width="262" height="64">
+  </picture>
+</h1>
 
-**[简体中文](README.md) · English**
+<p align="center">
+  <strong>Self-hosted AI travel planner</strong><br>
+  Plan each day, review routes on the map, and share your itinerary as a PNG.
+</p>
 
-[Quick start](#quick-start) · [Configuration](#configuration) · [Data and privacy](#data-and-privacy) · [License](#license)
+<p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
-OpenTrip is a self-hosted AI travel planner. Pick a destination, dates, and preferences to build a day-by-day itinerary. Review each route on the map, adjust your stops, and share a PNG with your travel companions.
-
-![OpenTrip travel cover](frontend/public/art/atlas-cover.webp)
+<p align="center">
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#configuration">Configuration</a> &nbsp;·&nbsp; <a href="#data-and-privacy">Data and privacy</a> &nbsp;·&nbsp; <a href="#license">License</a>
+</p>
 
 ## Plan, review, and share
 

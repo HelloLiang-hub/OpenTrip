@@ -1,12 +1,20 @@
-# OpenTrip 旅行路书
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="frontend/public/art/opentrip-wordmark-light.svg">
+    <img src="frontend/public/art/opentrip-wordmark.svg" alt="OpenTrip" width="262" height="64">
+  </picture>
+</h1>
 
-**简体中文 · [English](README_en.md)**
+<p align="center">
+  <strong>可自托管的 AI 旅行路书</strong><br>
+  按天规划行程，在地图上核对路线，一键导出路书分享给同行的人。
+</p>
 
-[快速开始](#快速开始) · [配置说明](#配置说明) · [数据与密钥](#数据与密钥) · [许可与致谢](#许可与致谢)
+<p align="center"><strong>简体中文</strong> · <a href="README_en.md">English</a></p>
 
-OpenTrip 是一款可自托管的 AI 旅行规划工具。输入目的地、日期和旅行偏好，生成按天编排的路书。在地图上核对路线，调整每天的起点和终点，再把选好的行程导出成图片发给同行的人。
-
-![OpenTrip 旅行封面](frontend/public/art/atlas-cover.webp)
+<p align="center">
+  <a href="#快速开始">快速开始</a> &nbsp;·&nbsp; <a href="#配置说明">配置说明</a> &nbsp;·&nbsp; <a href="#数据与密钥">数据与密钥</a> &nbsp;·&nbsp; <a href="#许可与致谢">许可与致谢</a>
+</p>
 
 ## 从规划到出发
 
