@@ -18,17 +18,72 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#configuration">Configuration</a> &nbsp;·&nbsp; <a href="#data-and-privacy">Data and privacy</a> &nbsp;·&nbsp; <a href="#license">License</a>
+  <a href="#features">Features</a> &nbsp;·&nbsp; <a href="#architecture">Architecture</a> &nbsp;·&nbsp; <a href="#roadmap">Roadmap</a> &nbsp;·&nbsp; <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#configuration">Configuration</a>
 </p>
 
-## Plan, review, and share
+## Features
 
-| Task | What you can do |
+### Trip overview
+
+Expand a day to follow the itinerary from your hotel to the last stop. If you plan to visit a museum before heading to the coast, you can compare the suggested visit length with travel time and see whether there is room for lunch.
+
+- **Read by day.** The cover summarizes cities, dates, and stop counts. Transfer days are marked so you can check where you will spend the night.
+- **See travel time between stops.** Each stop lists its planned start time, suggested duration, and any reservation reminders. Travel segments show the mode and verified time estimates, with warnings for tight connections.
+- **Personalize the itinerary.** Review meal suggestions, hotel recommendations, and indicative prices. Edit individual stop descriptions or save meeting points and booking reminders in shared trip notes.
+- **Jump to the map.** Open a specific leg directly from the timeline or view the entire day. Export selected days as a PNG with optional route maps.
+
+### Attraction map
+
+The map and daily stop list stay in sync. Select a stop to highlight the incoming leg, then zoom back out to check the full day for unnecessary backtracking.
+
+| Question | What to do |
 | --- | --- |
-| Plan each day | Review places, transport, and weather. Edit travel notes and descriptions along the way. |
-| Check the route | Inspect individual legs on the map and choose where each day starts and ends. |
-| Explore the details | Check the budget breakdown (beta), browse the knowledge graph, or ask TT about your itinerary. |
-| Share your trip | Export one or more days as a PNG with optional route maps. Configure a public homepage to include a QR code. |
+| How do I get there? | Check distance and estimated time for walking, transit, or driving. Expand transfer steps when available or open directions in Amap. |
+| Is this the right location? | Review the matched place and pick a different one if necessary. Retry a missing location or recheck the day's route. |
+| What if I change hotels? | Choose a hotel or set separate start and end points. Apply changes to other days in the same city. On transfer days, the new hotel is only the overnight stay. |
+| Where can I eat nearby? | Search around a stop for restaurants, parking, or transit. Check distances and select a result on the map. |
+
+Unverified legs are labeled. If the base map fails to load, a route sketch can still show stops with known coordinates.
+
+### More travel tools
+
+- **Travel research.** Use Xiaohongshu or public web results from Tavily to inform planning. See [source selection](docs/TRAVEL-SEARCH.md) (Chinese).
+- **Budget and weather.** Expand spending categories for itemized estimates. Check daily temperatures and wind conditions recorded at planning time.
+- **Knowledge graph and TT.** Explore how attractions relate to each day or ask TT questions about your trip, such as “Which places on day two require reservations?”
+
+## Architecture
+
+The current `main` branch pairs Vue 3 with FastAPI. Vite builds the frontend during the Docker build. FastAPI serves both the compiled app and the API.
+
+```mermaid
+flowchart TD
+    UI["Vue 3 · TypeScript"] <-->|HTTP / WebSocket| API["FastAPI · Pydantic"]
+    API --> Planner["HelloAgents planner"]
+    Planner --> Model["OpenAI-compatible model"]
+    Planner --> Search["Travel research · Weather · Hotels"]
+    Planner --> Maps["Place matching and route verification"]
+    API --> Maps
+    API --> Data["Single-user JSON / Multi-user SQLite"]
+```
+
+| Module | Responsibilities and source |
+| --- | --- |
+| Frontend | [Result.vue](frontend/src/views/Result.vue) coordinates dates and views. [TripStory.vue](frontend/src/components/TripStory.vue) renders the timeline and [MapRouteHop.vue](frontend/src/components/MapRouteHop.vue) displays each leg. |
+| Tasks and API | [trip.py](backend/app/api/routes/trip.py) accepts planning requests and provides WebSocket updates and status polling. Separate endpoints handle text edits, daily endpoints, and route checks. |
+| Agents | [MultiAgentTripPlanner](backend/app/agents/trip_planner_agent.py) coordinates weather, hotel, and planning agents to turn travel research into a daily itinerary. |
+| Maps and storage | The [map dispatcher](backend/app/services/map_dispatcher.py) routes provider requests. Single-user deployments save tasks as JSON. The [SQLite store](backend/app/club/store.py) manages accounts and trips in multi-user mode. |
+
+## Roadmap
+
+### OpenTrip 2.0 · Core rewrite complete
+
+OpenTrip 2.0 rebuilds the agent architecture with **LangChain + LangGraph**. The planner organizes its work more autonomously. Improvements to hotel selection, travel research, and dining recommendations help it consider where to stay, what to visit, and where to eat together.
+
+The diagram above describes the public `main` branch. The 2.0 rewrite is not yet included in that branch.
+
+### Next · In-depth planning with Deep Agents
+
+We plan to use **Deep Agents** to break complex trips into research tasks, compare alternatives, and revisit constraints. For a family trip across several cities, the planner could compare travel times from different hotel districts, then check whether reservations, meals, and intercity transfers fit the daily schedule.
 
 ## Quick start
 
